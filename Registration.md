@@ -11,7 +11,8 @@ A fluent API is used for registration. When registering a type with `Register<T>
 * Type-to-Resolve is the specified interface
 * Will be resolved as a single-instance
 ### `WithKey(string key)`
-SmartDi supports registering Types an Instances with a key that will be used to resolve.
+SmartDi supports registering with a unique key that will be used to resolve the Type / Instance.
+Note that the Type can be resolved normally, or by using the key.
 
 ## Registering an Instance
 
