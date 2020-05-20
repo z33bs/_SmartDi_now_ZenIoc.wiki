@@ -1,4 +1,19 @@
 # Registration
+Here's how it looks in practice:
+```c#
+var container = new DiContainer();
+
+container.Register<Person>();
+
+container.Register<MyService>()
+         .As<IService>()
+         .MultiInstance();
+
+container.Register<DataStore>()
+         .As<IDataStore>()
+         .WithKey("defaultImplementation");
+```
+
 ## Registering Types
 ### `Register<T>`
 A fluent API is used for registration. When registering a type with `Register<T>()` the default is:
