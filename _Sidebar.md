@@ -1,1 +1,1 @@
-[Inititialising the Container](https://github.com/z33bs/SmartDi/wiki#Inititialising the Container)
+[Inititialising the Container](https://github.com/z33bs/SmartDi/wiki/#Inititialising-the-Container)
