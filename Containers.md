@@ -1,5 +1,3 @@
-# SmartDi Documentation
-
 To get going quickly, see the [QuickStart](https://github.com/z33bs/SmartDi#quickstart).
 
 Throughout the documentation, we will stick with the example of our `CoffeeRobot` which depends on `IBrewEquipment` .
