@@ -1,6 +1,3 @@
-# Registration
-
-
 ## Basic Registration
 
 By default, all registrations result in a new instance being created every time the type is resolved. See [Lifecycle Management](#Lifecycle Management) for more on this.
