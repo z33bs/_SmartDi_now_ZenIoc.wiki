@@ -1,9 +1,64 @@
-Welcome to the SmartDi wiki!
+# SmartDi Documentation
 
-Develop Build: [![Build Status](https://dev.azure.com/guy-antoine/Smart%20Di/_apis/build/status/SmartDi-develop?branchName=master)](https://dev.azure.com/guy-antoine/Smart%20Di/_build/latest?definitionId=3&branchName=master)
+To get going quickly, see the [QuickStart](https://github.com/z33bs/SmartDi#quickstart).
 
-[![Dev. Feed](https://img.shields.io/badge/Dev%20Feed-MyGet-yellow)](https://www.myget.org/feed/zeebz-open-source/package/nuget/SmartDi)
+Throughout the documentation, we will stick with the example of our `CoffeeRobot` which depends on `IBrewEquipment` .
 
-Master Build: [![Build Status](https://dev.azure.com/guy-antoine/Smart%20Di/_apis/build/status/SmartDi-master?branchName=master)](https://dev.azure.com/guy-antoine/Smart%20Di/_build/latest?definitionId=4&branchName=master)
 
-[![NuGet](https://buildstats.info/nuget/SmartDi?includePreReleases=true)](https://www.nuget.org/packages/SmartDi/) 
+
+## Inititialising the Container
+
+There are two ways to access the `DiContainer`
+
+```c#
+//Use the DiContainer Singleton
+DiContainer.Register<IBrewEquipment, FrenchPress>();
+```
+
+or
+
+```c#
+//Create an instance
+IDiContainer container = new DiContainer();
+//then use it
+container.Register<IBrewEquipment, FrenchPress>();
+```
+
+> :warning: **If using instance implementation**: <u>Always</u> assign a new container to a `IDiContainer` reference. The DiContainer class uses [explicit interface implementation](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/interfaces/explicit-interface-implementation). Therefore you will only be able to access it's methods through the `IDiContainer` reference.
+
+
+
+## Child Containers
+
+> :exclamation: **Only possible with instance implementation**
+
+You can create child containers. This allows you to scope implementations to a specific container. Nesting is possible. The behaviour of child containers is as follows:
+
+* Registrations that are duplicates of the parent container are allowed
+* When resolving
+  * Child container is searched first
+  * If no registration found, SmartDi will continue searching in the parent container
+  * If not found, will continue bubbling up the ancestor tree if there are nested containers
+
+```c#
+IDiContainer container = new DiContainer();
+
+//Initialise a child container
+IDiContainer childcontainer = container.NewChildContainer();
+
+//use it
+childcontainer.Register<IBrewEquipment, FrenchPress>();
+
+//Access the parent IDiContainer if needed
+var copyOfParent = childcontainer.Parent;
+
+//Initialise a nested child container
+IDiContainer grandChildContainer = childcontainer.NewChildContainer();
+
+//Will resolve successfully by bubbling up to childcontainer
+var brewEquipment = grandChildContainer.Resolve<IBrewEquipment>();
+
+```
+
+> :memo: **Performance** Child containers are equally fast. However if SmartDi has to bubble up to a parent container, there is a small loss in performance.
+
