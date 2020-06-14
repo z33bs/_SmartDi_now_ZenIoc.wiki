@@ -2,6 +2,7 @@
 
 * [Inititialising the Container](https://github.com/z33bs/SmartDi/wiki/#Inititialising-the-Container)
 * [Child Containers](https://github.com/z33bs/SmartDi/wiki#child-containers)
+* [Configure Settings](https://github.com/z33bs/SmartDi/wiki#configure-settings)
 
 [Registration](https://github.com/z33bs/SmartDi/wiki/Registration)
 
@@ -12,3 +13,9 @@
 * [Open Generic Types](https://github.com/z33bs/SmartDi/wiki/Registration#open-generic-types)
 * [IEnumerable](https://github.com/z33bs/SmartDi/wiki/Registration#ienumerable)
 
+[Resolution](https://github.com/z33bs/SmartDi/wiki/Resolution)
+* [Basic Resolve](https://github.com/z33bs/SmartDi/wiki/Resolution#basic-resolve)
+* [Conditional / Named Resolve](https://github.com/z33bs/SmartDi/wiki/Resolution#conditional-/-named-resolve)
+* [Smart Resolve](https://github.com/z33bs/SmartDi/wiki/Resolution#smart-resolve)
+
+[Destructive Operations](https://github.com/z33bs/SmartDi/wiki/Destructive%20Operations)

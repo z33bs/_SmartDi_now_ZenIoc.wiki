@@ -60,3 +60,11 @@ var brewEquipment = grandChildContainer.Resolve<IBrewEquipment>();
 
 > :memo: **Performance** Child containers are equally fast. However if SmartDi has to bubble up to a parent container, there is a small loss in performance.
 
+
+
+## Configure Settings
+
+Settings are global and apply to all containers equally. As such they can only be set using the singleton `DiContainer` instance. The defaults are as follows:
+
+* [Smart Resolve](https://github.com/z33bs/SmartDi/wiki/Resolution#smart-resolve) `DiContainer.Settings.TryResolveUnregistered = true;`
+
