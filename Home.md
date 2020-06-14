@@ -36,7 +36,7 @@ You can create child containers. This allows you to scope implementations to a s
 * When resolving
   * Child container is searched first
   * If no registration found, SmartDi will continue searching in the parent container
-  * If not found, will continue bubbling up the ancestor tree if there are nested containers
+  * If not found, will continue **bubbling up** the ancestor tree if there are nested containers. This default can be modified under [Settings](https://github.com/z33bs/SmartDi/wiki#configure-settings)
 
 ```c#
 IDiContainer container = new DiContainer();
@@ -67,4 +67,5 @@ var brewEquipment = grandChildContainer.Resolve<IBrewEquipment>();
 Settings are global and apply to all containers equally. As such they can only be set using the singleton `DiContainer` instance. The defaults are as follows:
 
 * [Smart Resolve](https://github.com/z33bs/SmartDi/wiki/Resolution#smart-resolve) `DiContainer.Settings.TryResolveUnregistered = true;`
+* [Child Containers](https://github.com/z33bs/SmartDi/wiki#child-containers)`DiContainer.Settings.ResolveShouldBubbleUpContainers = true`
 
