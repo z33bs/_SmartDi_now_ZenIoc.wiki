@@ -82,30 +82,44 @@ A named registration overload is available for all the register methods.
 
 See [Resolving Named Registrations](https://github.com/z33bs/SmartDi/wiki/Resolution#conditional--named-resolve)
 
+
+
 ## Linq Expressions
 
 Linq expressions are a powerful registration tool because they offer alot of flexability and control. The container itself is passed as the input variable, allowing the user to access all the methods in the container. This can be useful to:
 
 *  Register a type with a [named dependency](https://github.com/z33bs/SmartDi/wiki/Registration#named-registrations)
 * Selecting [constructors](https://github.com/z33bs/SmartDi/wiki/Registration#constructor-selection)
+* Property Injection
 * Specify that a dependency lives in a [parent container](https://github.com/z33bs/SmartDi/wiki#child-containers) (if `Settings.ResolveShouldBubbleUpContainers` is set to `false`)
 
 The linq expression does not affect lifecycle, and the [default rules](https://github.com/z33bs/SmartDi/wiki/Registration#registering-an-instance) apply. Below is a flavour of how to implement the above objectives using `RegisterExplicit`:
 
 ```c#
 //Registers CoffeeRobot with a named dependency
-container.RegisterExplicit(c => new CoffeeRobot(c.Resolve<IBrewEquipment>("plunger"))
+container.RegisterExplicit(
+  c => new CoffeeRobot(c.Resolve<IBrewEquipment>("plunger"))
 
-//Resolve 2 parameter constructor instead of the greediest 3 parameter one  
-container.Register<CoffeeRobot>(c => new CoffeeRobot(
+//Resolve 2 parameter constructor instead of the
+//greediest 3 parameter one  
+container.RegisterExplicit<CoffeeRobot>(c => new CoffeeRobot(
   c.Resolve<IBrewEquipment>(), 
   c.Resolve<Water>());
                                 
-//Specify that a dependency lives should be resolved from the Parent container
-container.RegisterExplicit(c => new CoffeeRobot(c.Parent.Resolve<IBrewEquipment>())                                                           
+//Property injection
+container.RegisterExplicit(c => new CoffeeRobot(
+  new Chemex { FilterPaper = 10 }, //<--
+  new FilteredWater()));
+                                
+//Specify that a dependency lives should be 
+//resolved from the Parent container
+container.RegisterExplicit(
+  c => new CoffeeRobot(c.Parent.Resolve<IBrewEquipment>())                                                           
 ```
 
 > :memo: **On Performance** Registering with linq expressions generally results in slower resolution than normal registration. The difference is imperceptible, but if you're resolving thousands at a time, then there will be a small difference.
+
+
 
 ## Constructor Selection
 
