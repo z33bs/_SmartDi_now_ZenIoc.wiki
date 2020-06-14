@@ -1,6 +1,6 @@
 ## Basic Resolve
 
-Resolving a Type/Interface is easy. There are only a handful of overloads:
+Resolving a Type or Interface is easy. There are only a handful of overloads:
 
 ```c#
 //Basic Resolve
