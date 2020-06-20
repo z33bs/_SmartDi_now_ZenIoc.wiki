@@ -28,7 +28,7 @@ container.Register<IBrewEquipment, FrenchPress>();
 
 ## Child Containers
 
-> :exclamation: **Only possible with instance implementation**
+> :exclamation: **Only possible with instance implementation** i.e. `IDiContainer container = new DiContainer();`
 
 You can create child containers. This allows you to scope implementations to a specific container. Nesting is possible. The behaviour of child containers is as follows:
 
