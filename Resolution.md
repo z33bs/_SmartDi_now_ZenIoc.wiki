@@ -27,7 +27,7 @@ In order to specify that a dependency should resolve a named registration you ha
 Register the calling type using a linq expression that specifies the type to resolve. The input variable `c =>` gives access to the container and all its methods.
 
 ```c#
-container.RegisterExplicit(c => new CoffeeRobot(
+container.RegisterExplicit<CoffeeRobot, CoffeeRobot>(c => new CoffeeRobot(
 	c.Resolve<IBrewEquipment>("plunger"), //<--
 	c.Resolve<Water>(), 
 	new Grinder()));

@@ -11,7 +11,7 @@ container.Register<FrenchPress>();
 container.RegisterType(typeof(FrenchPress));
 
 //Register an expression that executes to create a FrenchPress
-container.RegisterExplicit(c => new FrenchPress());
+container.RegisterExplicit<FrenchPress, FrenchPress>(c => new FrenchPress());
 ```
 
 To expose a type's interface, register as follows. Resolving `container.Resolve<IBrewEquipment>` will create a new instance of `FrenchPress`.
@@ -97,23 +97,23 @@ The linq expression does not affect lifecycle, and the [default rules](https://g
 
 ```c#
 //Registers CoffeeRobot with a named dependency
-container.RegisterExplicit(
+container.RegisterExplicit<CoffeeRobot, CoffeeRobot>(
   c => new CoffeeRobot(c.Resolve<IBrewEquipment>("plunger"))
 
 //Resolve 2 parameter constructor instead of the
 //greediest 3 parameter one  
-container.RegisterExplicit<CoffeeRobot>(c => new CoffeeRobot(
+container.RegisterExplicit<CoffeeRobot, CoffeeRobot>(c => new CoffeeRobot(
   c.Resolve<IBrewEquipment>(), 
   c.Resolve<Water>());
                                 
 //Property injection
-container.RegisterExplicit(c => new CoffeeRobot(
+container.RegisterExplicit<CoffeeRobot, CoffeeRobot>(c => new CoffeeRobot(
   new Chemex { FilterPaper = 10 }, //<--
   new FilteredWater()));
                                 
 //Specify that a dependency lives should be 
 //resolved from the Parent container
-container.RegisterExplicit(
+container.RegisterExplicit<CoffeeRobot, CoffeeRobot>(
   c => new CoffeeRobot(c.Parent.Resolve<IBrewEquipment>())                                                           
 ```
 
