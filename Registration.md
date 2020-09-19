@@ -91,7 +91,7 @@ Linq expressions are a powerful registration tool because they offer alot of fle
 *  Register a type with a [named dependency](https://github.com/z33bs/SmartDi/wiki/Registration#named-registrations)
 * Selecting [constructors](https://github.com/z33bs/SmartDi/wiki/Registration#constructor-selection)
 * Property Injection
-* Specify that a dependency lives in a [parent container](https://github.com/z33bs/SmartDi/wiki#child-containers) (if `Settings.ResolveShouldBubbleUpContainers` is set to `false`)
+* Specify that a dependency lives in a [parent container](https://github.com/z33bs/SmartDi/wiki#child-containers) (if `ResolveShouldBubbleUpContainers` is set to `false` in the `ContainerOptions`)
 
 The linq expression does not affect lifecycle, and the [default rules](https://github.com/z33bs/SmartDi/wiki/Registration#registering-an-instance) apply. Below is a flavour of how to implement the above objectives using `RegisterExplicit`:
 
