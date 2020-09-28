@@ -205,3 +205,4 @@ var equipments = container.Resolve<IEnumerable<IBrewEquipment>>();
 ```
 
 > :memo: Order doesn't matter. You can register the Enumerable anywhere.
+

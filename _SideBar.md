@@ -3,6 +3,7 @@
 * [Inititialising the Container](https://github.com/z33bs/SmartDi/wiki/#Inititialising-the-Container)
 * [Child Containers](https://github.com/z33bs/SmartDi/wiki#child-containers)
 * [Configure Settings](https://github.com/z33bs/SmartDi/wiki#configure-settings)
+* [Named Containers](https://github.com/z33bs/SmartDi/wiki#named-containers)
 
 [Registration](https://github.com/z33bs/SmartDi/wiki/Registration)
 
