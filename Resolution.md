@@ -60,7 +60,7 @@ public class CoffeeRobot
 When 'Resolve' is called, if SmartDi can't find the registration in the container, it will attempt to create an instance. This is possible as long as it can resolve the object's dependencies, it will successfully resolve the type. Once resolved, the type will be registered to cache it and improve performance. As such the performance is almost as-good as pre-registering. Smart-Resolve applies the following logic:
 
 *  If the Resolved-Type is an interface or abstract class, it will be registered as a Singleton
-* Otherwise it will be registereed as a Transient an a new instance will be created each time the type is resolved
+* Otherwise it will be registereed as a Transient and a new instance will be created each time the type is resolved
 
 > :warning: This convenience enables rapid prototyping, but comes with its risks. Bugs may be harder to trace. For enterprise applications, its recommended to turn this feature off in the [`Container Options`](https://github.com/z33bs/SmartDi/wiki#configure-settings)
 
