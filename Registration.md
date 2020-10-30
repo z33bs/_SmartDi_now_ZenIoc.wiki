@@ -1,6 +1,6 @@
 ## Basic Registration
 
-By default, all registrations result in a new instance being created every time the type is resolved. See [Lifecycle Management](#Lifecycle Management) for more on this.
+By default, all registrations result in a new instance being created every time the type is resolved. See [Lifecycle Management](#Lifecycle-Management) for more on this.
 
 All registrations below result in the same behaviour. Resolving `container.Resolve<FrenchPress>` will create a new instance of `FrenchPress`.
 
